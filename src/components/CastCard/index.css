@@ -1,0 +1,22 @@
+* {
+  font-family: Roboto;
+}
+.cast-card {
+  margin: 10px;
+  list-style-type: none;
+  border-radius: 10px;
+  box-shadow: 5px 5px 10px gray;
+  padding: 20px;
+  max-width: 200px;
+}
+.actor-img {
+  height: 170px;
+  width: 140px;
+  margin-bottom: 10px;
+}
+.name {
+  font-size: 20px;
+}
+.character {
+  font-size: 15px;
+}

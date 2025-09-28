@@ -1,0 +1,19 @@
+* {
+  font-family: Roboto;
+}
+
+.popular-movies {
+  font-size: 30px;
+}
+
+.popular-movies-container {
+  display: flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+}
+.app-container {
+  display: flex;
+  flex-direction: column;
+  padding-left: 25px;
+  padding-right: 25px;
+}

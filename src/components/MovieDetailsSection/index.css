@@ -1,0 +1,38 @@
+* {
+  font-family: Roboto;
+}
+
+.movie-app-container {
+  padding-left: 25px;
+  padding-right: 25px;
+  height: 100vh;
+}
+
+.movie-container {
+  display: flex;
+  align-items: flex-start;
+}
+
+.cast-details-container {
+  display: flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+}
+.cast-details {
+  font-size: 27px;
+}
+
+.detail-movie-img {
+  height: 500px;
+  width: 400px;
+  margin-right: 20px;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+.movie-name {
+  font-size: 27px;
+  color: rgb(74, 45, 45);
+}
+.movie-details {
+  font-size: 15px;
+}

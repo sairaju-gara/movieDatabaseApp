@@ -1,0 +1,32 @@
+* {
+  font-family: Roboto;
+}
+.movie-card {
+  margin: 10px;
+  list-style-type: none;
+  border-radius: 10px;
+  box-shadow: 5px 5px 10px gray;
+  padding: 20px;
+  max-width: 200px;
+}
+.movie-img {
+  height: 170px;
+  width: 140px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+.movie-name {
+  font-size: 20px;
+}
+.movie-rating {
+  font-size: 15px;
+}
+.view-details-btn {
+  height: 22px;
+  width: 110px;
+  background-color: rgb(47, 47, 160);
+  font-size: 12px;
+  color: #ffffff;
+  border-radius: 5px;
+  border: none;
+}

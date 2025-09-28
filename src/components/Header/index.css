@@ -1,0 +1,43 @@
+* {
+  font-family: Roboto;
+}
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 50px;
+  padding-right: 50px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  background-color: rgb(92, 92, 74);
+}
+.movie-DB {
+  font-size: 20px;
+  color: rgb(123, 190, 123);
+}
+.nav-menu {
+  list-style-type: none;
+  display: flex;
+}
+.serch-bar {
+  height: 22px;
+  width: 200px;
+  border: none;
+  border-radius: 3px;
+}
+.nav-item {
+  margin-right: 20px;
+  font-size: 20px;
+  color: white;
+  text-decoration: none !important;
+}
+.search-btn {
+  height: 22px;
+  width: 90px;
+  background-color: transparent;
+  font-size: 12px;
+  color: #ffffff;
+  border-radius: 3px;
+  border: 1px solid #ffffff;
+  margin-left: 10px;
+}
