@@ -33,10 +33,10 @@ class TopRelatedMovies extends Component {
 
   render() {
     const {topRelatedMoviesList} = this.state
-    const {movieName} = topRelatedMoviesList
+
     return (
       <>
-        <Header movieName={movieName} />
+        <Header />
         <div className="app-container">
           <h1 className="top-related-movies">Top Related Movies</h1>
           <ul className="top-related-movies-container">

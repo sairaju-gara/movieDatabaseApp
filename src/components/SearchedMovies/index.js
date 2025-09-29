@@ -23,15 +23,13 @@ class SearchedMovies extends Component {
 
   getSearchedMovies = async () => {
     const {searchedMovie} = this.state
-    if (!searchedMovie.trim()) return
+
     const apiUrl = `https://api.themoviedb.org/3/search/movie?api_key=3a1c3d295b316454bdd5f3473120c050&language=en-US&query=${searchedMovie}&page=1`
     const response = await fetch(apiUrl)
     const data = await response.json()
     const updatedData = data.results.map(eachResult =>
       this.formattedData(eachResult),
     )
-
-    console.log(updatedData)
 
     this.setState({searchedMoviesList: updatedData})
   }
@@ -44,7 +42,7 @@ class SearchedMovies extends Component {
 
   render() {
     const {searchedMoviesList, searchedMovie} = this.state
-    //console.log(searchedMoviesList)
+
     return (
       <>
         <Header
@@ -52,9 +50,9 @@ class SearchedMovies extends Component {
           changeSearchedMovie={this.changeSearchedMovie}
           onGetSearchedMovies={this.onGetSearchedMovies}
         />
-        <div className='search-movies-app-container'>
-          <h1 className='search-related-movies'>Searched Movies</h1>
-          <ul className='search-related-movies-container'>
+        <div className="search-movies-app-container">
+          <h1 className="search-related-movies">Searched Movies</h1>
+          <ul className="search-related-movies-container">
             {searchedMoviesList.map(eachMovie => (
               <MovieCard movieDetails={eachMovie} key={eachMovie.id} />
             ))}

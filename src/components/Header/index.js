@@ -1,10 +1,14 @@
-import {Link} from 'react-router-dom'
+import {Link, withRouter} from 'react-router-dom'
 
 import './index.css'
 
 const Header = props => {
-  const {changeSearchedMovie, onGetSearchedMovies, searchedMovie, history} =
-    props
+  const {
+    changeSearchedMovie = () => {},
+    onGetSearchedMovies = () => {},
+    searchedMovie = '',
+    history,
+  } = props
 
   const onGetSearch = () => {
     onGetSearchedMovies()
@@ -44,4 +48,4 @@ const Header = props => {
   )
 }
 
-export default Header
+export default withRouter(Header)

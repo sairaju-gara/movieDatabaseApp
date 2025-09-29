@@ -33,10 +33,10 @@ class UpcomingMovies extends Component {
 
   render() {
     const {upcomingdMoviesList} = this.state
-    const {movieName} = upcomingdMoviesList
+
     return (
       <>
-        <Header movieName={movieName} />
+        <Header />
         <div className="app-container">
           <h1 className="upcoming-movies">Upcoming Movies</h1>
           <ul className="upcoming-movies-container">
