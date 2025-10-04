@@ -19,7 +19,7 @@ class MovieDetailsSection extends Component {
     movieName: data.title,
     imageUrl: `https://image.tmdb.org/t/p/w92${data.poster_path}`,
     rating: data.vote_average,
-    duration: data.duration,
+    duration: data.runtime,
     overview: data.overview,
     releaseDate: data.release_date,
   })
@@ -60,6 +60,7 @@ class MovieDetailsSection extends Component {
 
   render() {
     const {movieDetailsObject, castDetailsList} = this.state
+
     const {
       movieName,
       imageUrl,
@@ -67,8 +68,10 @@ class MovieDetailsSection extends Component {
       duration,
       rating,
       overview,
-      genres,
     } = movieDetailsObject
+
+    const durationHours = Math.floor(duration / 60)
+    const durationMinutes = duration % 60
 
     return (
       <>
@@ -80,7 +83,10 @@ class MovieDetailsSection extends Component {
               <h1 className="movie-name">{movieName}</h1>
               <p className="movie-details">{`DATE: ${releaseDate}`}</p>
               <p className="movie-details">{overview}</p>
-              <p className="movie-details">{`${duration} ${rating}`}</p>
+              <p className="movie-details">
+                {`DURATION: ${durationHours} Hours ${durationMinutes} Minitues`}{' '}
+              </p>
+              <p>{`RATING: ${rating}`}</p>
             </div>
           </div>
           <h1 className="cast-details">Cast Details</h1>

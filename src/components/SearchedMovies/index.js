@@ -6,12 +6,24 @@ import './index.css'
 
 class SearchedMovies extends Component {
   state = {
-    searchedMovie: '',
     searchedMoviesList: [],
+    searchedMovie: '',
   }
 
   componentDidMount() {
     this.getSearchedMovies()
+  }
+
+  componentDidUpdate(prevProps) {
+    const {match} = this.props
+
+    if (match.params.searchInput !== prevProps.match.params.searchInput) {
+      this.setState(
+        {searchedMovie: match.params.searchInput},
+
+        this.getSearchedMovies,
+      )
+    }
   }
 
   formattedData = data => ({
@@ -22,9 +34,13 @@ class SearchedMovies extends Component {
   })
 
   getSearchedMovies = async () => {
-    const {searchedMovie} = this.state
+    const {match} = this.props
 
-    const apiUrl = `https://api.themoviedb.org/3/search/movie?api_key=3a1c3d295b316454bdd5f3473120c050&language=en-US&query=${searchedMovie}&page=1`
+    const {params} = match
+
+    const {searchInput} = params
+
+    const apiUrl = `https://api.themoviedb.org/3/search/movie?api_key=3a1c3d295b316454bdd5f3473120c050&language=en-US&query=${searchInput}&page=1`
     const response = await fetch(apiUrl)
     const data = await response.json()
     const updatedData = data.results.map(eachResult =>
@@ -34,22 +50,18 @@ class SearchedMovies extends Component {
     this.setState({searchedMoviesList: updatedData})
   }
 
-  onGetSearchedMovies = () => this.getSearchedMovies()
-
   changeSearchedMovie = searchedMovie => {
     this.setState({searchedMovie})
   }
+
+  onGetSearchedMovies = () => this.getSearchedMovies()
 
   render() {
     const {searchedMoviesList, searchedMovie} = this.state
 
     return (
-      <>
-        <Header
-          searchedMovie={searchedMovie}
-          changeSearchedMovie={this.changeSearchedMovie}
-          onGetSearchedMovies={this.onGetSearchedMovies}
-        />
+      <div>
+        <Header />
         <div className="search-movies-app-container">
           <h1 className="search-related-movies">Searched Movies</h1>
           <ul className="search-related-movies-container">
@@ -58,8 +70,13 @@ class SearchedMovies extends Component {
             ))}
           </ul>
         </div>
-      </>
+      </div>
     )
   }
 }
 export default SearchedMovies
+
+// searchedMovie={searchedMovie}
+
+// changeSearchedMovie={this.changeSearchedMovie}
+//          onGetSearchedMovies={this.onGetSearchedMovies}

@@ -38,7 +38,6 @@ class Home extends Component {
       <>
         <Header movieName={movieName} />
         <div className="app-container">
-          <h1 className="popular-movies">Popular Movies</h1>
           <ul className="popular-movies-container">
             {popularMoviesList.map(eachMovie => (
               <MovieCard movieDetails={eachMovie} key={eachMovie.id} />
