@@ -57,7 +57,7 @@ class SearchedMovies extends Component {
   onGetSearchedMovies = () => this.getSearchedMovies()
 
   render() {
-    const {searchedMoviesList, searchedMovie} = this.state
+    const {searchedMoviesList} = this.state
 
     return (
       <div>
@@ -75,8 +75,3 @@ class SearchedMovies extends Component {
   }
 }
 export default SearchedMovies
-
-// searchedMovie={searchedMovie}
-
-// changeSearchedMovie={this.changeSearchedMovie}
-//          onGetSearchedMovies={this.onGetSearchedMovies}

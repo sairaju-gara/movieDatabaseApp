@@ -25,9 +25,7 @@ class Header extends Component {
         <h1 className="movie-DB">movieDB</h1>
         <ul className="nav-menu">
           <Link to="/">
-            <li className="nav-item">
-              <h1>Popular</h1>
-            </li>
+            <li className="nav-item">Popular</li>
           </Link>
           <Link to="/top-rated">
             <li className="nav-item">Top Rated</li>
@@ -38,7 +36,7 @@ class Header extends Component {
         </ul>
         <div>
           <input
-            type="search"
+            type="text"
             className="search-bar"
             placeholder="Search for a movie here!!!"
             value={searchedMovie}

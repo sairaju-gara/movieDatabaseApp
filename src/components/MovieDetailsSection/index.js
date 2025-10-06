@@ -61,14 +61,8 @@ class MovieDetailsSection extends Component {
   render() {
     const {movieDetailsObject, castDetailsList} = this.state
 
-    const {
-      movieName,
-      imageUrl,
-      releaseDate,
-      duration,
-      rating,
-      overview,
-    } = movieDetailsObject
+    const {movieName, imageUrl, releaseDate, duration, rating, overview} =
+      movieDetailsObject
 
     const durationHours = Math.floor(duration / 60)
     const durationMinutes = duration % 60
